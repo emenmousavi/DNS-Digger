@@ -1,5 +1,6 @@
 @echo off
-
+:menu
+cls
 echo.
 echo ============================================
 echo            DNS Digger - Emen Mousavi
@@ -14,15 +15,16 @@ echo 6. DMARC Record    - Get DMARC Information
 echo 7. SPF Record      - Get SPF Information
 echo 8. WHOIS Lookup    - Get WHOIS Information
 echo 9. DNSSEC Checker  - Check DNSSEC Status
+echo 10. Exit
 echo ============================================
 echo.
 
-set /p option=Choose a record type (1-9):
+set /p option=Choose a record type (1-10): 
 
-:: Get domain input from user
+if "%option%"=="10" exit
+
 set /p domain=Enter domain for DNS lookup (e.g., example.com): 
 
-:: Perform nslookup based on user's record choice
 if "%option%"=="1" (
     echo Performing A Record lookup for %domain%...
     nslookup -type=A %domain%
@@ -49,9 +51,6 @@ if "%option%"=="5" (
 )
 
 if "%option%"=="6" (
-    echo Performing CNAME and TXT Record lookup for %domain%...
-
-    :: DMARC lookup (automatically adding "_dmarc" to the domain)
     echo Performing DMARC lookup for _dmarc.%domain%...
     nslookup -type=TXT _dmarc.%domain%
 )
@@ -62,9 +61,6 @@ if "%option%"=="7" (
 )
 
 if "%option%"=="8" (
-    echo Performing CNAME + TXT + WHOIS + DMARC Lookup for %domain%...
-
-    :: WHOIS lookup (with verbose output)
     echo Performing WHOIS lookup for %domain%...
     "C:\Users\moham\Downloads\ABDM\Programs\WhoIs\whois.exe" -v %domain%
 )
@@ -75,3 +71,4 @@ if "%option%"=="9" (
 )
 
 pause
+goto menu
