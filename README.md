@@ -25,7 +25,7 @@ This tool uses `nslookup` and `whois` command-line utilities:
 ## Installation:
 1. Clone the repository:
    ```bash
-   git clone https://github.com/yourusername/DNS-Digger.git
+   git clone https://github.com/emenmousavi/DNS-Digger.git
    ```
 
 2. Make sure `nslookup` and `whois` are installed and available in your system's PATH.
